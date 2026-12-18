@@ -2,7 +2,7 @@
 # R specific hooks: https://github.com/lorenzwalthert/precommit
 repos:
   - repo: https://github.com/lorenzwalthert/precommit
-    rev: 2e05db3fea9db1e0a8e3c84540219c7e0a0915ff # v0.4.3.9030
+    rev: c58a343b652b5fe6b8723907e82eb0546025fb86 # v0.4.3.9035
     hooks:
       - id: style-files
         args: [--style_pkg=styler, --style_fun=tidyverse_style]
