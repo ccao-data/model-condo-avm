@@ -5,20 +5,20 @@ stages:
     deps:
     - path: pipeline/00-ingest.R
       hash: md5
-      md5: a27acacb62349f1dcbcec564537fabb0
-      size: 26396
+      md5: 82c1f521006eb1778b99bb8ab7da728f
+      size: 26600
     params:
       params.yaml:
         assessment:
-          year: '2026'
-          date: '2026-01-01'
+          year: '2027'
+          date: '2027-01-01'
           triad: south
           group: condo
-          data_year: '2025'
-          working_year: '2026'
+          data_year: '2026'
+          working_year: '2027'
         input:
-          min_sale_year: '2017'
-          max_sale_year: '2025'
+          min_sale_year: '2018'
+          max_sale_year: '2026'
           n_years_prior: 5
           building:
             weight_min: 0.1
@@ -29,31 +29,31 @@ stages:
     outs:
     - path: input/assessment_data.parquet
       hash: md5
-      md5: caaa3525a5666251fb7e87ae34ee855f
-      size: 82959943
+      md5: 36084c08dfd240b766d6fe6197e1ddb5
+      size: 82044407
     - path: input/char_data.parquet
       hash: md5
-      md5: cde3c37f5af556109a60831eab19a616
-      size: 154961864
+      md5: 2578f774469958b3f7e01ce42b9e5b3d
+      size: 155828427
     - path: input/land_nbhd_rate_data.parquet
       hash: md5
-      md5: b4cfaf3d4a35c250990752024a88f3bb
-      size: 5709
+      md5: 9b31c6be60061f6c4f93a1d0964a3489
+      size: 5842
     - path: input/training_data.parquet
       hash: md5
-      md5: 8e34ebaa488c6fbabe56c43dfec41667
-      size: 75827972
+      md5: 84028ed7ad05d6c9cfd6d1a149e7d735
+      size: 70903003
   train:
     cmd: Rscript pipeline/01-train.R
     deps:
     - path: input/training_data.parquet
       hash: md5
-      md5: 8e34ebaa488c6fbabe56c43dfec41667
-      size: 75827972
+      md5: 84028ed7ad05d6c9cfd6d1a149e7d735
+      size: 70903003
     - path: pipeline/01-train.R
       hash: md5
-      md5: bd1fa5382e360f00ab2ff05a1fe9ff92
-      size: 19332
+      md5: 7882413528d30ccac62a4360d110b817
+      size: 20076
     params:
       params.yaml:
         cv:
@@ -248,13 +248,13 @@ stages:
           - meta_card_num
           - meta_lline_num
           - meta_sale_document_num
-        model.seed: 2026
+        model.seed: 2027
         model.verbose: -1
         ratio_study:
-          far_year: '2023'
+          far_year: '2024'
           far_stage: board
           far_column: meta_2yr_pri_board_tot
-          near_year: '2025'
+          near_year: '2026'
           near_stage: certified
           near_column: meta_certified_tot
           min_n_sales: 30
@@ -275,72 +275,72 @@ stages:
     outs:
     - path: output/intermediate/timing/model_timing_train.parquet
       hash: md5
-      md5: 487011e79983ed7c72a26cc431b1c58d
-      size: 2484
+      md5: 64fe78600971e037c038beddb041a0c4
+      size: 2608
     - path: output/parameter_final/model_parameter_final.parquet
       hash: md5
-      md5: 2f951189cf9669e0fc23f42a66d4a2af
-      size: 6932
+      md5: e9705f8bfaaad655d5c5b50829ddc0a9
+      size: 7657
     - path: output/parameter_range/model_parameter_range.parquet
       hash: md5
-      md5: 50552341165b58ede24278a25b8d9952
-      size: 501
+      md5: c86b3cffa0381e6bcaae9115a7578842
+      size: 499
     - path: output/parameter_search/model_parameter_search.parquet
       hash: md5
-      md5: 50552341165b58ede24278a25b8d9952
-      size: 501
+      md5: c86b3cffa0381e6bcaae9115a7578842
+      size: 499
     - path: output/test_card/model_test_card.parquet
       hash: md5
-      md5: 4fe3159bc10d16e3df826c714aa8adc8
-      size: 1205336
+      md5: 85429d4b2eba51340ef20b6316d4cfb9
+      size: 1380733
     - path: output/train_card/model_train_card.parquet
       hash: md5
-      md5: 02b635b1835cd256dbbab65fad4d5f5b
-      size: 9268568
+      md5: 1712a333b778fa56cf74adfb5ad591d5
+      size: 10665998
     - path: output/workflow/fit/model_workflow_fit.zip
       hash: md5
-      md5: c781f4fee038dc4f410222ad39305a0d
-      size: 25786
+      md5: fb48ed2f8a3087e9c94469e15a4cc509
+      size: 27377
     - path: output/workflow/recipe/model_workflow_recipe.rds
       hash: md5
-      md5: 6fbecba86c976d882616464548a6a81f
-      size: 831810306
+      md5: a6b992872797d1a2d9d62e3d6d1cd1ce
+      size: 31473678
   assess:
     cmd: Rscript pipeline/02-assess.R
     deps:
     - path: input/assessment_data.parquet
       hash: md5
-      md5: caaa3525a5666251fb7e87ae34ee855f
-      size: 82959943
+      md5: 36084c08dfd240b766d6fe6197e1ddb5
+      size: 82044407
     - path: input/land_nbhd_rate_data.parquet
       hash: md5
-      md5: b4cfaf3d4a35c250990752024a88f3bb
-      size: 5709
+      md5: 9b31c6be60061f6c4f93a1d0964a3489
+      size: 5842
     - path: input/training_data.parquet
       hash: md5
-      md5: 8e34ebaa488c6fbabe56c43dfec41667
-      size: 75827972
+      md5: 84028ed7ad05d6c9cfd6d1a149e7d735
+      size: 70903003
     - path: output/workflow/fit/model_workflow_fit.zip
       hash: md5
-      md5: c781f4fee038dc4f410222ad39305a0d
-      size: 25786
+      md5: fb48ed2f8a3087e9c94469e15a4cc509
+      size: 27377
     - path: output/workflow/recipe/model_workflow_recipe.rds
       hash: md5
-      md5: 6fbecba86c976d882616464548a6a81f
-      size: 831810306
+      md5: a6b992872797d1a2d9d62e3d6d1cd1ce
+      size: 31473678
     - path: pipeline/02-assess.R
       hash: md5
-      md5: ff389ec63a2041822f895352b50c6ac9
-      size: 16612
+      md5: 04b878c182dbfa3c461eb263864203aa
+      size: 16846
     params:
       params.yaml:
         assessment:
-          year: '2026'
-          date: '2026-01-01'
+          year: '2027'
+          date: '2027-01-01'
           triad: south
           group: condo
-          data_year: '2025'
-          working_year: '2026'
+          data_year: '2026'
+          working_year: '2027'
         model.log_sale_price: true
         model.predictor.all:
         - meta_township_code
@@ -434,10 +434,10 @@ stages:
           - 100
           round_type: ceiling
         ratio_study:
-          far_year: '2023'
+          far_year: '2024'
           far_stage: board
           far_column: meta_2yr_pri_board_tot
-          near_year: '2025'
+          near_year: '2026'
           near_stage: certified
           near_column: meta_certified_tot
           min_n_sales: 30
@@ -457,49 +457,49 @@ stages:
     outs:
     - path: output/assessment_card/model_assessment_card.parquet
       hash: md5
-      md5: 57846328b69d364572596435391e9595
-      size: 43942618
+      md5: 9fd404569a55f5fe6399f9bd324d2c2a
+      size: 44412393
     - path: output/assessment_pin/model_assessment_pin.parquet
       hash: md5
-      md5: 0b5c037be79fbd2acf756922c3d51f5d
-      size: 38864375
+      md5: eedbb22d107feb1aa4c9f212dfaf63a5
+      size: 36592506
     - path: output/intermediate/timing/model_timing_assess.parquet
       hash: md5
-      md5: 720f3609eef834a795ea12ef18d84a77
-      size: 2494
+      md5: 0eb923d73eead02be84e6ccffbe090fd
+      size: 2618
   evaluate:
     cmd: Rscript pipeline/03-evaluate.R
     deps:
     - path: output/assessment_pin/model_assessment_pin.parquet
       hash: md5
-      md5: 0b5c037be79fbd2acf756922c3d51f5d
-      size: 38864375
+      md5: eedbb22d107feb1aa4c9f212dfaf63a5
+      size: 36592506
     - path: output/test_card/model_test_card.parquet
       hash: md5
-      md5: 4fe3159bc10d16e3df826c714aa8adc8
-      size: 1205336
+      md5: 85429d4b2eba51340ef20b6316d4cfb9
+      size: 1380733
     - path: output/train_card/model_train_card.parquet
       hash: md5
-      md5: 02b635b1835cd256dbbab65fad4d5f5b
-      size: 9268568
+      md5: 1712a333b778fa56cf74adfb5ad591d5
+      size: 10665998
     - path: pipeline/03-evaluate.R
       hash: md5
-      md5: c57bfa1db658b0fd5706799ba93ebfa6
-      size: 19814
+      md5: 9b808089bb111254e8302e0926f040da
+      size: 19807
     params:
       params.yaml:
         assessment:
-          year: '2026'
-          date: '2026-01-01'
+          year: '2027'
+          date: '2027-01-01'
           triad: south
           group: condo
-          data_year: '2025'
-          working_year: '2026'
+          data_year: '2026'
+          working_year: '2027'
         ratio_study:
-          far_year: '2023'
+          far_year: '2024'
           far_stage: board
           far_column: meta_2yr_pri_board_tot
-          near_year: '2025'
+          near_year: '2026'
           near_stage: certified
           near_column: meta_certified_tot
           min_n_sales: 30
@@ -519,70 +519,70 @@ stages:
     outs:
     - path: output/intermediate/timing/model_timing_evaluate.parquet
       hash: md5
-      md5: 4086ffc35b5b8b05066986e2c4b3bd56
-      size: 2514
+      md5: 60227c3a0087c5f3f46fa320c00b1ab5
+      size: 2638
     - path: output/performance/model_performance_assessment.parquet
       hash: md5
-      md5: db1629a2b2eac8644c31d4e4e40ac53e
-      size: 385676
+      md5: 56ee0e9a80359489aaa5f758a4d7665e
+      size: 372357
     - path: output/performance/model_performance_test.parquet
       hash: md5
-      md5: 57c133a0364abfc49f6e2265ca96707b
-      size: 1254287
+      md5: 53400bf5024e7662fe66659af564f6df
+      size: 1232061
     - path: output/performance/model_performance_test_linear.parquet
       hash: md5
-      md5: 24b7a47d6b2417b455f1953a96ced38a
-      size: 1262507
+      md5: 5da9105bde2b6a85bbbbd42d181fabff
+      size: 1239640
     - path: output/performance/model_performance_train.parquet
       hash: md5
-      md5: 2928931c86493ce14a67b17023142e31
-      size: 1733897
+      md5: 3188661e10f5fdd1dad2a24289bf0877
+      size: 1713134
     - path: output/performance/model_performance_train_linear.parquet
       hash: md5
-      md5: 3f6b607e4bb3e5d56d1fafa804362ea4
-      size: 1749455
+      md5: 0c740de121e1f51ccc15027e2d043732
+      size: 1725050
     - path: 
         output/performance_quantile/model_performance_quantile_assessment.parquet
       hash: md5
-      md5: 14ad132378aa84ad219258e556693984
-      size: 188591
+      md5: d777bc72c4b768d8697853a0ff29fbff
+      size: 188915
     - path: output/performance_quantile/model_performance_quantile_test.parquet
       hash: md5
-      md5: 80a8d7bbf4382e35a1b0564fc5054808
-      size: 958019
+      md5: e2066cec8d7f84dd009924ace4e3ab33
+      size: 912660
     - path: 
         output/performance_quantile/model_performance_quantile_test_linear.parquet
       hash: md5
-      md5: 712fb208d1a47a04cba9e6ea117d23cd
-      size: 985543
+      md5: 90feed909d67c8ff043fb763f9c702f6
+      size: 926982
     - path: output/performance_quantile/model_performance_quantile_train.parquet
       hash: md5
-      md5: 2e3dd8b3b349a680d7428d1848415544
-      size: 1582914
+      md5: 5bc775027c8105d8d96abe6d68d15f59
+      size: 1562538
     - path: 
         output/performance_quantile/model_performance_quantile_train_linear.parquet
       hash: md5
-      md5: 2e57b81f4966c8f67e425d0aad9885ac
-      size: 1604002
+      md5: 342c2fb6ce8821674b450187009d4729
+      size: 1583126
   interpret:
     cmd: Rscript pipeline/04-interpret.R
     deps:
     - path: input/assessment_data.parquet
       hash: md5
-      md5: caaa3525a5666251fb7e87ae34ee855f
-      size: 82959943
+      md5: 36084c08dfd240b766d6fe6197e1ddb5
+      size: 82044407
     - path: output/workflow/fit/model_workflow_fit.zip
       hash: md5
-      md5: c781f4fee038dc4f410222ad39305a0d
-      size: 25786
+      md5: fb48ed2f8a3087e9c94469e15a4cc509
+      size: 27377
     - path: output/workflow/recipe/model_workflow_recipe.rds
       hash: md5
-      md5: 6fbecba86c976d882616464548a6a81f
-      size: 831810306
+      md5: a6b992872797d1a2d9d62e3d6d1cd1ce
+      size: 31473678
     - path: pipeline/04-interpret.R
       hash: md5
-      md5: 51795fcf45dabc142f57c7b6e524b74b
-      size: 4194
+      md5: 0ae333de9bfad80fb5454c0fe3761975
+      size: 4190
     params:
       params.yaml:
         model.predictor.all:
@@ -670,39 +670,39 @@ stages:
     outs:
     - path: output/feature_importance/model_feature_importance.parquet
       hash: md5
-      md5: 3ee169152daf63b70d6be7840d884b41
-      size: 4263
+      md5: 6a376f5e488a6e084951df54c655cdc9
+      size: 3584
     - path: output/intermediate/timing/model_timing_interpret.parquet
       hash: md5
-      md5: ea0db766125c170daa851ba50f01287d
-      size: 2519
+      md5: 05c8f86bca4d78306c8f69998403f862
+      size: 2643
     - path: output/shap/model_shap.parquet
       hash: md5
-      md5: 50552341165b58ede24278a25b8d9952
-      size: 501
+      md5: c86b3cffa0381e6bcaae9115a7578842
+      size: 499
   finalize:
     cmd: Rscript pipeline/05-finalize.R
     deps:
     - path: output/intermediate/timing/model_timing_assess.parquet
       hash: md5
-      md5: 720f3609eef834a795ea12ef18d84a77
-      size: 2494
+      md5: 0eb923d73eead02be84e6ccffbe090fd
+      size: 2618
     - path: output/intermediate/timing/model_timing_evaluate.parquet
       hash: md5
-      md5: 4086ffc35b5b8b05066986e2c4b3bd56
-      size: 2514
+      md5: 60227c3a0087c5f3f46fa320c00b1ab5
+      size: 2638
     - path: output/intermediate/timing/model_timing_interpret.parquet
       hash: md5
-      md5: ea0db766125c170daa851ba50f01287d
-      size: 2519
+      md5: 05c8f86bca4d78306c8f69998403f862
+      size: 2643
     - path: output/intermediate/timing/model_timing_train.parquet
       hash: md5
-      md5: 487011e79983ed7c72a26cc431b1c58d
-      size: 2484
+      md5: 64fe78600971e037c038beddb041a0c4
+      size: 2608
     - path: pipeline/05-finalize.R
       hash: md5
-      md5: 4e4328dba6f8c94be897a493947d024f
-      size: 9099
+      md5: fd6e40393513f11c513ae5909cee85c3
+      size: 9093
     params:
       params.yaml:
         cv:
@@ -716,8 +716,8 @@ stages:
           uncertain: 8
           best_metric: rmse
         input:
-          min_sale_year: '2017'
-          max_sale_year: '2025'
+          min_sale_year: '2018'
+          max_sale_year: '2026'
           n_years_prior: 5
           building:
             weight_min: 0.1
@@ -729,7 +729,7 @@ stages:
           engine: lightgbm
           objective: mse_cov
           log_sale_price: true
-          seed: 2026
+          seed: 2027
           deterministic: true
           force_row_wise: true
           verbose: -1
@@ -923,10 +923,10 @@ stages:
           - 100
           round_type: ceiling
         ratio_study:
-          far_year: '2023'
+          far_year: '2024'
           far_stage: board
           far_column: meta_2yr_pri_board_tot
-          near_year: '2025'
+          near_year: '2026'
           near_stage: certified
           near_column: meta_certified_tot
           min_n_sales: 30
@@ -943,7 +943,7 @@ stages:
           - loc_school_elementary_district_geoid
           - loc_school_secondary_district_geoid
           - loc_school_unified_district_geoid
-        run_note: Test covariance penalty term in condo model
+        run_note: Potential baseline 2027 condo model run with SHAP values
         toggle:
           cv_enable: false
           shap_enable: false
@@ -952,24 +952,24 @@ stages:
     outs:
     - path: output/intermediate/timing/model_timing_finalize.parquet
       hash: md5
-      md5: 4345dbff4a266eb5ece6443002a148c8
-      size: 2514
+      md5: 6c9f897f194a35a32c9b0186cba29851
+      size: 2643
     - path: output/metadata/model_metadata.parquet
       hash: md5
-      md5: 5a11e42b700a22de4ca016d41c1b93c3
-      size: 20198
+      md5: 28f21490154855afc4f4044670725260
+      size: 22399
     - path: output/timing/model_timing.parquet
       hash: md5
-      md5: 533a8f4eef79418d9fd9f8047663b9e7
-      size: 5143
+      md5: a479baad01805e21360000e5f913d504
+      size: 5343
     - path: reports/model_features/model_features.html
       hash: md5
-      md5: 74643eb2c3127e4781b26cf501c8e2f8
-      size: 58
+      md5: 8735019092852ac2aea1e46e1ee66967
+      size: 5889732
     - path: reports/performance/performance.html
       hash: md5
-      md5: d6758c14335eb218e6dd1d80e2fe84b4
-      size: 31678653
+      md5: e7de8e4c0c6e165591e58e280f41245b
+      size: 30470307
   export:
     cmd: Rscript pipeline/07-export.R
     deps:
