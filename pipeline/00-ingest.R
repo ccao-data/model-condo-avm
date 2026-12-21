@@ -120,6 +120,7 @@ message("Pulling data from Athena")
 #   re-reviewed between model runs, in which case the review tables in our
 #   data lake would not exactly match the review data that existed at the
 #   time of a historical model run.)
+# nolint start: line_length_linter
 tictoc::tic("Training data pulled")
 training_data <- dbGetQuery(
   conn = AWS_ATHENA_CONN_NOCTUA, glue("
@@ -142,7 +143,7 @@ training_data <- dbGetQuery(
           THEN review_json
       END AS sv_review_json,
       condo.*
-  FROM model.vw_pin_condo_input condo
+  FROM z_ci_1137_run_etl_pipeline_for_2627_and_make_any_necessary_updates_model.vw_pin_condo_input condo
   INNER JOIN default.vw_pin_sale sale
       ON sale.pin = condo.meta_pin
       AND sale.year = condo.year
@@ -158,15 +159,17 @@ training_data <- dbGetQuery(
   ")
 )
 tictoc::toc()
+# nolint end
 
 # Pull all condo PIN input data for the assessment and prior year. We will only
 # use the assessment year to run the model, but the prior year can be used for
 # report generation
+# nolint start: line_length_linter
 tictoc::tic("Assessment data pulled")
 assessment_data <- dbGetQuery(
   conn = AWS_ATHENA_CONN_NOCTUA, glue("
   SELECT *
-  FROM model.vw_pin_condo_input
+  FROM z_ci_1137_run_etl_pipeline_for_2627_and_make_any_necessary_updates_model.vw_pin_condo_input
   WHERE year IN (
     '{as.numeric(params$assessment$data_year) - 1}',
     '{params$assessment$data_year}'
@@ -174,6 +177,7 @@ assessment_data <- dbGetQuery(
   ")
 )
 tictoc::toc()
+# nolint end
 
 # Save both years for report generation using the characteristics
 assessment_data %>%
@@ -189,7 +193,7 @@ land_nbhd_rate_data <- dbGetQuery(
   conn = AWS_ATHENA_CONN_NOCTUA, glue("
   SELECT *
   FROM ccao.land_nbhd_rate
-  WHERE year = '{params$assessment$year}'
+  WHERE year = '{2026}'
   ")
 )
 tictoc::toc()

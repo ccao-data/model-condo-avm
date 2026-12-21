@@ -115,7 +115,7 @@
       "Package": "Rcpp",
       "Version": "1.1.2",
       "Source": "Repository",
-      "Repository": "https://packagemanager.posit.co/cran/__linux__/jammy/latest",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
       "Requirements": [
         "R",
         "methods",
@@ -127,7 +127,7 @@
       "Package": "RcppArmadillo",
       "Version": "15.4.2-1",
       "Source": "Repository",
-      "Repository": "CRAN",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
       "Requirements": [
         "R",
         "Rcpp",
@@ -209,18 +209,18 @@
       "RemoteUsername": "ccao-data",
       "RemoteRepo": "assessr",
       "RemoteRef": "master",
-      "RemoteSha": "f1b2cdaa4fd5bc9d1597b9fe9537dc48d34e4a80",
+      "RemoteSha": "ff5ec8bfde50dde3b69801bf019604a0e6ce685c",
       "Requirements": [
         "R",
         "stats"
       ],
-      "Hash": "e533ff8176cf00d0fec973ae645098a4"
+      "Hash": "04c1e39b5ead06c5405296837ebfd678"
     },
     "aws.ec2metadata": {
       "Package": "aws.ec2metadata",
       "Version": "0.2.0",
       "Source": "Repository",
-      "Repository": "http://cloudyr.github.io/drat",
+      "Repository": "CRAN",
       "Requirements": [
         "curl",
         "jsonlite"
@@ -1486,13 +1486,13 @@
     },
     "renv": {
       "Package": "renv",
-      "Version": "1.1.6",
+      "Version": "1.3.1",
       "Source": "Repository",
       "Repository": "CRAN",
       "Requirements": [
         "utils"
       ],
-      "Hash": "3036c4b273d882c56e8cdd660ebaf6f0"
+      "Hash": "b232232de22bf12acfdefaba8931b0cd"
     },
     "rlang": {
       "Package": "rlang",
@@ -1676,7 +1676,7 @@
       "Package": "stringi",
       "Version": "1.8.7",
       "Source": "Repository",
-      "Repository": "https://packagemanager.posit.co/cran/__linux__/jammy/latest",
+      "Repository": "RSPM",
       "Requirements": [
         "R",
         "stats",
@@ -2011,7 +2011,7 @@
       "Package": "yaml",
       "Version": "2.3.12",
       "Source": "Repository",
-      "Repository": "CRAN",
+      "Repository": "https://packagemanager.posit.co/cran/__linux__/noble/latest",
       "Hash": "7cd77cb32abd9220d744307e9fc94ffb"
     },
     "yardstick": {
